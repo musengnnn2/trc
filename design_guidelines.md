@@ -2,151 +2,162 @@
 
 ## Design Approach
 
-**System**: Material Design 3 with trading-specific adaptations
+**System**: Material Design 3 (Dark Mode) with trading-specific adaptations
 
-**Rationale**: Information-dense financial application requiring robust component library, clear data hierarchy, and professional credibility. Material Design provides proven patterns for dashboards, data tables, and real-time monitoring interfaces.
+**Rationale**: Information-dense financial application demanding robust component library, clear data hierarchy, and professional credibility. Material Design provides proven patterns for real-time dashboards, data tables, and monitoring interfaces.
 
 **Design Principles**:
-- Information clarity over visual flourish
-- Immediate actionability for critical controls
-- Hierarchical density: critical data prominent, supporting data accessible
-- Professional trust through consistency and precision
+- Dark mode optimized for extended viewing sessions
+- Information clarity over visual decoration
+- Immediate actionability for critical trading controls
+- Hierarchical density with strategic emphasis on P/L metrics
+- Professional trust through precision and consistency
+
+## Color System
+
+**Dark Mode Foundation**:
+- Background: #0f172a (slate-900)
+- Surface: #1e293b (slate-800)
+- Surface elevated: #334155 (slate-700)
+
+**Semantic Colors**:
+- Primary: #2563eb (blue-600) - actions, links, emphasis
+- Profit: #22c55e (green-500) - positive P/L, successful trades
+- Loss: #ef4444 (red-500) - negative P/L, failed trades
+- Warning: #f59e0b (amber-500) - alerts, pending actions
+- Text primary: #f1f5f9 (slate-100)
+- Text secondary: #94a3b8 (slate-400)
+- Borders: #475569 (slate-600)
+
+**Status Indicators**:
+- Connected: #22c55e with pulse animation
+- Disconnected: #ef4444
+- Reconnecting: #f59e0b
+- Position Open: #22c55e
+- Position Secured: #2563eb
+- Position Closed: #64748b (slate-500)
 
 ## Layout System
 
-**Spacing Primitives**: Tailwind units of 2, 4, 6, and 8 (tight information density with strategic breathing room)
+**Spacing**: Tailwind units of 2, 4, 6, 8 (dense information with strategic breathing room)
 
-**Dashboard Structure**:
-- Fixed sidebar navigation (w-64): Main sections, system status, quick actions
-- Top header bar (h-16): Account overview, connection status, global controls
-- Main content area: Grid-based layouts with responsive columns
-- Floating action panel (bottom-right): Emergency controls, trading toggles
+**Structure**:
+- Fixed sidebar (w-64, bg-slate-800): Navigation, status panel, quick actions
+- Header bar (h-16, bg-slate-900): Account equity, balance, connection status, global controls
+- Main content: Max-w-7xl with responsive grid
+- Floating emergency panel (bottom-right, fixed): "Close All Positions" danger button
 
 **Grid Patterns**:
-- Overview cards: 3-4 column grid (lg:grid-cols-4 md:grid-cols-2)
-- Analytics: 2-column split for charts + metrics
-- Tables: Full-width with fixed headers
-- Forms/Settings: 2-column layout (form + preview/help)
+- Metrics row: grid-cols-4 (balance, equity, daily P/L, active positions)
+- Analytics: grid-cols-3 lg:grid-cols-2 for charts + data panels
+- Trading feed: 2-column split (live executions 2/3, quick stats 1/3)
+- Tables: Full-width with sticky headers
 
 ## Typography
 
-**Font Stack**: Inter for UI, JetBrains Mono for numerical data/codes
+**Fonts**: 
+- UI: Inter via Google Fonts
+- Data: JetBrains Mono via Google Fonts
 
 **Hierarchy**:
-- Dashboard titles: text-2xl font-semibold
-- Section headers: text-lg font-medium
-- Metric labels: text-sm font-medium uppercase tracking-wide
-- Metric values: text-3xl font-bold (profits/losses get larger emphasis)
-- Table headers: text-xs font-semibold uppercase
-- Body/descriptions: text-sm
-- Timestamps: text-xs font-mono
-- Trade IDs/Symbols: text-sm font-mono font-semibold
+- Page titles: text-2xl font-semibold text-slate-100
+- Section headers: text-lg font-medium text-slate-100
+- Metric labels: text-sm font-medium uppercase tracking-wide text-slate-400
+- Large metrics: text-3xl font-bold font-mono text-slate-100
+- P/L values: text-2xl font-bold font-mono (green-500/red-500)
+- Table headers: text-xs font-semibold uppercase text-slate-300
+- Body text: text-sm text-slate-300
+- Timestamps: text-xs font-mono text-slate-500
+- Trade symbols: text-sm font-mono font-semibold text-slate-100
 
 ## Component Library
 
-**Navigation**:
-- Sidebar with icon + label, grouped sections (Dashboard, Signals, History, Risk, Settings)
-- Active state: background fill + accent border-left indicator
-- Badge notifications on nav items for new signals/alerts
+**Navigation Sidebar**:
+- Grouped sections with icons (Dashboard, Signals, History, Risk Management, Settings)
+- Active state: bg-slate-700 + border-l-4 border-blue-600
+- Notification badges on nav items (red dot for alerts)
+- Bottom pinned: Connection status card with live indicator
 
-**Data Cards**:
-- Elevated cards with subtle border, p-6 spacing
-- Header: icon + title + action button
-- Content: Large metric value + comparison indicator (↑↓) + percentage change
-- Color-coded borders for status (green=profitable, red=loss, blue=neutral)
+**Metric Cards**:
+- Surface bg-slate-800, border border-slate-700, rounded-lg, p-6
+- Layout: Small icon + uppercase label → Large monospace value → Change indicator (arrow + percentage)
+- Border accent: border-l-4 with color coding (green=profit, red=loss, blue=neutral)
 
-**Tables**:
-- Sticky headers with sorting controls
-- Alternating row backgrounds for readability
-- Inline action buttons (right-aligned)
-- Expandable rows for detailed signal information
-- Color-coded cells for P/L values (green/red text)
+**Data Tables**:
+- Sticky headers (bg-slate-900)
+- Row hover: bg-slate-700/50
+- Alternating subtle backgrounds for readability
+- Inline action buttons (ghost style, right-aligned)
+- Expandable rows with chevron icon
+- Color-coded P/L cells with +/- symbols
 
-**Charts**:
-- Recharts library for interactive visualizations
-- Line charts: P/L over time with area fill
-- Bar charts: Win rate, symbol performance
-- Heat maps: Trading time analysis (grid with color intensity)
-- Donut charts: Portfolio exposure breakdown
+**Charts & Visualizations**:
+- Recharts library with dark theme
+- P/L line chart: gradient fill under line (green/red based on positive/negative)
+- Win rate bar chart: vertical bars with value labels
+- Position exposure donut: center text showing total exposure %
+- Trading heat map: time-based grid with color intensity
+- Chart grid lines: subtle slate-600, axis labels slate-400
 
 **Forms & Controls**:
-- Toggle switches for trading on/off, signal approval
-- Sliders for lot distribution percentages with live preview
-- Number inputs with step controls for pip values
-- Multi-select dropdowns for symbol filtering
-- Action buttons: Primary (filled), Secondary (outlined), Danger (red filled)
+- Toggle switches: Large switches with status labels, blue-600 when active
+- Sliders: Track bg-slate-700, filled track blue-600, thumb with value tooltip
+- Number inputs: Monospace font, step buttons integrated, border-slate-600
+- Dropdowns: Multi-select with chip display, search functionality
+- Primary buttons: bg-blue-600 hover:bg-blue-700
+- Danger buttons: bg-red-600 hover:bg-red-700, used for Close All, Emergency Stop
 
-**Status Indicators**:
-- Connection status: Pill badge with pulse animation (green=connected, red=disconnected, yellow=reconnecting)
-- Trade execution feed: Timeline with animated entry on new trades
-- Position status: Colored dots (green=open, blue=secured, gray=closed)
+**Live Activity Feed**:
+- Timeline layout with connector lines
+- Entry animations: slide-in-right with fade
+- Trade execution cards: compact with symbol, type, lot size, entry price, timestamp
+- Real-time updates: smooth transition animations, subtle pulse on new entry
+
+**Status Components**:
+- Connection badge: Pill with pulse animation, positioned in header
+- Position status dots: 8px circles with color coding
+- Signal quality score: Progress ring (0-100) with color gradient
+- Execution timeline: Vertical stepper showing order lifecycle
 
 **Alerts & Notifications**:
-- Toast notifications (top-right): slide-in animation, 4s auto-dismiss
-- In-app notification center (bell icon): scrollable list with categorization
-- Critical alerts: Modal overlays requiring acknowledgment
+- Toast (top-right): bg-slate-800 border-l-4 (color-coded), 4s auto-dismiss, slide-in animation
+- Notification center: Slide-out panel from right, categorized list, mark-as-read functionality
+- Critical modals: Center overlay with backdrop blur, requires explicit confirmation
 
-## Information Architecture
+## Screen Layouts
 
 **Dashboard Overview**:
-- Top metrics row: Account balance, equity, total P/L today, active positions
-- Live feed (left 2/3): Recent executions, position updates
-- Quick stats (right 1/3): Connection status, win rate, today's summary
+- Top metrics (grid-cols-4): Account balance, Current equity, Today's P/L, Active positions count
+- Live feed section (2/3 width): Real-time execution timeline with animated entries
+- Quick stats panel (1/3 width): Connection uptime, Win rate today, Positions limit gauge
 
 **Signal Management**:
-- Pending signals table: approval/rejection buttons, quality score display
-- Signal history tabs: All Signals, Secured Signals, Signal Bugs
-- Detailed signal card: Telegram message, parsed parameters, execution log, timestamps
+- Pending signals table: Approval/rejection inline buttons, quality score badge, time received
+- Signal history tabs: All, Secured, Bugs
+- Signal detail modal: Original Telegram message (code block), Parsed parameters (grid), Execution log (timeline)
 
-**History Section**:
-- Secured Signals: Timeline view with exact security time, entry/exit prices, profit secured
-- Signal Bugs: Categorized list (early close, failed activation, rule violations) with reason tags
-- Filter controls: Date range, signal type, bug category
+**History & Analytics**:
+- Secured signals: Card grid with lock icon, entry/exit prices, profit secured, security timestamp
+- Signal bugs: Categorized list with reason tags (early close, failed activation, rule violation)
+- Filter bar: Date range picker, signal type dropdown, bug category multi-select
 
 **Risk Dashboard**:
-- Exposure wheel chart (center): Symbols with size proportional to risk
-- Risk metrics grid: Max drawdown, exposure %, position limits
-- Position sizing calculator: Interactive form with live calculation
+- Central exposure wheel: Symbol bubbles sized by risk exposure
+- Risk metrics grid: Max drawdown gauge, Current exposure %, Position limits progress bars
+- Position calculator: Interactive form with live preview of lot allocation
 
 **Settings Panel**:
-- Take Profit Distribution: Visual slider with percentage split across TPs (TP1: 90%, TP2-3: 10%)
-- Position Security: Radio options (after TP hit, after X pips), numerical inputs
-- Trading Controls: Symbol whitelist/blacklist, max lot size, max concurrent positions
+- TP distribution: Visual slider series showing % split across TP levels (TP1: 90%, TP2: 5%, TP3: 5%)
+- Security rules: Radio group + numeric inputs for pip-based triggers
+- Trading parameters: Symbol whitelist chips, max lot input, concurrent position limit slider
+- Danger zone: Red-bordered section for account-wide disables
 
-## Visual Treatment
+## Responsive Behavior
 
-**Depth & Elevation**:
-- Background: main surface
-- Cards: subtle elevation with border
-- Active elements: increased elevation on interaction
-- Modals: highest elevation with backdrop
+- Desktop (lg): Full sidebar, 4-column metrics, multi-column charts
+- Tablet (md): Collapsible sidebar, 2-column metrics, simplified charts
+- Mobile: Bottom nav, single column, card-based layouts, essential metrics only
 
-**Interactive Elements**:
-- Emergency Close All: Large danger button, requires confirmation modal
-- Trading Toggle: Prominent switch with status label, confirmation on disable
-- Manual Signal Approval: Quick action buttons inline in table
-- Live feed entries: Slide-in from right animation
-- Status changes: Smooth color transitions
-- Chart updates: Animated value changes (subtle)
+## Images
 
-**Responsive Behavior**:
-- Desktop (lg): Full multi-column layouts, sidebar visible
-- Tablet (md): 2-column layouts, collapsible sidebar
-- Mobile: Single column, bottom navigation, simplified charts
-
-## Data Display Patterns
-
-**Numerical Data**:
-- Monospace font for alignment
-- Decimal precision: 2 places for currency, 5 places for forex prices
-- Positive/negative indicators with symbols (+/-)
-
-**Time Information**:
-- Relative timestamps for recent events ("2m ago")
-- Absolute timestamps for historical data
-- Timezone indicator for clarity
-
-**Signal Parsing Display**:
-- Original Telegram message: code block styling
-- Parsed parameters: Key-value grid with labels
-- Validation status: Success/warning/error badges
+**Not Applicable**: This is a data-driven dashboard application. No hero images or marketing imagery. All visual content is generated from live trading data (charts, metrics, feeds).
