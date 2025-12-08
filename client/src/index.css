@@ -43,9 +43,12 @@
   --chart-3: 25 85% 45%;
   --chart-4: 280 70% 42%;
   --chart-5: 340 75% 45%;
-  --font-sans: Open Sans, sans-serif;
+  --profit: 142 76% 36%;
+  --loss: 0 72% 50%;
+  --neutral: 45 93% 47%;
+  --font-sans: Inter, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: JetBrains Mono, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(210 20% 12% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(210 20% 12% / 0.00);
@@ -127,6 +130,9 @@
   --chart-3: 25 80% 62%;
   --chart-4: 280 65% 62%;
   --chart-5: 340 70% 65%;
+  --profit: 142 69% 58%;
+  --loss: 0 72% 60%;
+  --neutral: 45 93% 58%;
   --shadow-2xs: 0px 2px 0px 0px hsl(210 18% 95% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(210 18% 95% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(210 18% 95% / 0.00), 0px 1px 2px -1px hsl(210 18% 95% / 0.00);
